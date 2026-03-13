@@ -1,37 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Redirecting...</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Gardenia Today</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <script>
-    function detectDeviceAndRedirect() {
-      var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+<script>
+function redirectUser() {
 
-      // Android detection
-      if (/android/i.test(userAgent)) {
-        window.location.href = "https://play.google.com/store/apps/details?id=com.gardenia.today&hl=en";
-      }
+  var ua = navigator.userAgent || navigator.vendor || window.opera;
 
-      // iOS detection
-      else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-        window.location.href = "https://gardeniatoday.github.io/Gardeniatoday/";
-      }
+  // Android devices
+  if (/android/i.test(ua)) {
+      window.location.href = "https://play.google.com/store/apps/details?id=com.gardenia.today&hl=en";
+  }
 
-      // Other devices (desktop etc.)
-      else {
-        document.getElementById("message").innerHTML =
-          "Please open this link from an Android or iOS device.";
-      }
-    }
+  // iOS devices
+  else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      window.location.href = "https://gardeniatoday.github.io/Gardeniatoday/";
+  }
 
-    window.onload = detectDeviceAndRedirect;
-  </script>
+  // Desktop / others
+  else {
+      window.location.href = "https://gardeniatoday.github.io/Gardeniatoday/";
+  }
+
+}
+
+window.onload = redirectUser;
+</script>
+
 </head>
 
-<body style="font-family: Arial; text-align:center; padding-top:50px;">
-  <h2>Checking your device...</h2>
-  <p id="message">Redirecting you to the correct store.</p>
+<body style="font-family:Arial;text-align:center;margin-top:80px;">
+<h2>Opening Gardenia Today...</h2>
+<p>If you are not redirected automatically, please wait a moment.</p>
 </body>
 </html>
