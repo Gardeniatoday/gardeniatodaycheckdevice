@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script>
+    function detectDeviceAndRedirect() {
+      var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+      // Android detection
+      if (/android/i.test(userAgent)) {
+        window.location.href = "https://play.google.com/store/apps/details?id=com.gardenia.today&hl=en";
+      }
+
+      // iOS detection
+      else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+        window.location.href = "https://gardeniatoday.github.io/Gardeniatoday/";
+      }
+
+      // Other devices (desktop etc.)
+      else {
+        document.getElementById("message").innerHTML =
+          "Please open this link from an Android or iOS device.";
+      }
+    }
+
+    window.onload = detectDeviceAndRedirect;
+  </script>
+</head>
+
+<body style="font-family: Arial; text-align:center; padding-top:50px;">
+  <h2>Checking your device...</h2>
+  <p id="message">Redirecting you to the correct store.</p>
+</body>
+</html>
